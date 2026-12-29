@@ -153,7 +153,7 @@
 
 @font-face {
   font-family: "GoogleFont";
-  src: url("./googlefont.ttf");
+  src: url("./asset/font/googlefont.ttf") format("truetype");
 }
 
 body {
