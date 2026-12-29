@@ -174,7 +174,7 @@ p {
 
 /* ---- Typography ---- */
 .headline {
-  font-size: 17px;
+  font-size: 22px;
   line-height: 24px;
   font-weight: 650;
   letter-spacing: -.035em;
@@ -1115,10 +1115,71 @@ p {
 }
 
 .app-footer {
-  text-align: center;
-  padding: 12px;
+  margin-top: 28px;
+  padding: 0;
   color: var(--md-on-surface-variant);
   font-size: 12px;
+}
+
+.developer-details {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(320px, 1.7fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--md-border);
+  border-radius: var(--shape-lg);
+  background: var(--md-surface-container-low);
+}
+
+.developer-copy .eyebrow {
+  margin-bottom: 6px;
+}
+
+.developer-copy h2 {
+  margin: 0 0 3px;
+  color: var(--md-on-surface);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -.02em;
+}
+
+.developer-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.developer-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.developer-meta strong {
+  overflow: hidden;
+  color: var(--md-on-surface);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta-label {
+  color: var(--md-on-surface-variant);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.developer-link {
+  min-width: 128px;
+}
+
+.footer-note {
+  padding: 12px 4px 0;
+  text-align: center;
 }
 
 /* ---- Responsive ---- */
@@ -1162,6 +1223,15 @@ p {
   .action-card .m3-button.large {
     width: auto;
     flex: 1;
+  }
+
+  .developer-details {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .developer-meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 
@@ -1257,6 +1327,19 @@ p {
   }
 
   .action-card .m3-button.large {
+    width: 100%;
+  }
+
+  .developer-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .developer-meta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .developer-link {
     width: 100%;
   }
 

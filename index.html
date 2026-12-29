@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Finest Document</title>
+  <title>wPDF - A tiny pdf manipulation webapp</title>
   <link rel="stylesheet" href="./style.css" />
 
   <!-- Libraries: pdf.js renders pages, pdf-lib builds/edits the output PDFs -->
@@ -20,8 +20,8 @@
   <header class="top-app-bar">
     <div class="top-app-bar-inner">
       <a class="brand" href="#" aria-label="Finest Document home">
-        <span class="logo-mark" aria-hidden="true">F</span>
-        <span class="headline">Finest Document</span>
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span class="headline">wPDF</span>
       </a>
       <nav class="tabs" role="tablist" aria-label="Tools">
       <button class="tab" role="tab" id="tabbtn-merge" data-tab="merge" aria-selected="true" aria-controls="tab-merge">Merge &amp; Invert</button>
@@ -268,7 +268,33 @@
       </section>
     </main>
 
-    <footer class="app-footer">Client-side only — nothing is uploaded · pdf.js + pdf-lib</footer>
+    <footer class="app-footer" aria-label="Developer details">
+      <div class="developer-details">
+        <div class="developer-copy">
+          <p class="eyebrow">CREATOR</p>
+          <h2>Razdan 😄</h2>
+          <p class="small">Developer of wPDF</p>
+        </div>
+        <div class="developer-meta">
+          <div>
+            <span class="meta-label">Project</span>
+            <strong>wPDF</strong>
+          </div>
+          <div>
+            <span class="meta-label">Version</span>
+            <strong>1.0.0</strong>
+          </div>
+          <div>
+            <span class="meta-label">Privacy</span>
+            <strong>Client-side only</strong>
+          </div>
+        </div>
+        <a class="m3-button outlined developer-link" href="https://github.com/TrytoDecache/wPDF" target="_blank" rel="noopener noreferrer">
+          View on GitHub
+        </a>
+      </div>
+      <p class="footer-note">Built with pdf.js + pdf-lib — your PDFs never leave your device.</p>
+    </footer>
   </div>
 
   <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
