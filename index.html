@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finest Document</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Libraries: pdf.js renders pages, pdf-lib builds/edits the output PDFs -->
+  <script defer src="./vendor/pdf.min.js"></script>
+  <script defer src="./vendor/pdf-lib.min.js"></script>
+
+  <!-- App modules (order matters) -->
+  <script defer src="./utils.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+
+<body>
+  <header class="top-app-bar">
+    <div class="top-app-bar-inner">
+      <a class="brand" href="#" aria-label="Finest Document home">
+        <span class="logo-mark" aria-hidden="true">F</span>
+        <span class="headline">Finest Document</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab" role="tab" id="tabbtn-merge" data-tab="merge" aria-selected="true" aria-controls="tab-merge">Merge &amp; Invert</button>
+      <button class="tab" role="tab" id="tabbtn-nup" data-tab="nup" aria-selected="false" aria-controls="tab-nup">Composer</button>
+      <button class="tab" role="tab" id="tabbtn-remove" data-tab="remove" aria-selected="false" aria-controls="tab-remove">Remover</button>
+      </nav>
+      <button id="themeBtn" class="icon-btn large" type="button" title="Theme: auto" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <main>
+      <section class="tool workspace" id="tab-merge" role="tabpanel" aria-labelledby="tabbtn-merge">
+        <div class="workspace-main">
+          <div class="m3-card elevated file-workspace">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">01 / MERGE &amp; INVERT</p>
+                <h2 class="title-medium">Add your PDFs</h2>
+              </div>
+              <span class="small">Arrange in output order</span>
+            </div>
+            <div class="file-picker-row dropzone" data-dropzone>
+              <span class="dropzone-icon" aria-hidden="true">↥</span>
+              <div class="dropzone-copy">
+                <strong>Drop PDF files here</strong>
+                <span class="small">or browse your device</span>
+              </div>
+              <label class="m3-button filled" for="mergeInput">Select PDF files</label>
+              <input id="mergeInput" type="file" accept="application/pdf" multiple hidden />
+              <span class="small file-summary" id="mergeSummary">No files selected</span>
+            </div>
+            <ul id="mergeList" class="file-list"></ul>
+          </div>
+
+          <div class="m3-card outlined info-card">
+            <h3 class="title-small">How it works</h3>
+            <ol>
+              <li>Drag the grip to arrange your files in output order.</li>
+              <li>Optionally invert colors, then merge and download.</li>
+            </ol>
+            <p class="small">Inversion renders pages to images, so text is no longer selectable.</p>
+          </div>
+        </div>
+
+        <aside class="workspace-sidebar">
+          <div class="sidebar-options">
+            <div class="m3-card elevated">
+              <p class="eyebrow">SETTINGS</p>
+              <h2 class="title-medium">Options</h2>
+              <div class="switch-row">
+                <label class="m3-switch">
+                  <input type="checkbox" id="invert" />
+                  <span class="track"><span class="thumb"></span></span>
+                </label>
+                <span class="body-text">Invert colors (black ↔ white)</span>
+              </div>
+              <div class="m3-field sidebar-field">
+                <label for="quality">Render quality</label>
+                <select id="quality" disabled>
+                  <option value="1.5">Dirtydraft</option>
+                  <option value="2.2" selected>Standard</option>
+                  <option value="2.5">Sharper</option>
+                  <option value="3">Shiny</option>
+                </select>
+                <span class="field-hint">Used when inverting pages.</span>
+              </div>
+              <div class="m3-field sidebar-field">
+                <label for="mergeName">Output filename</label>
+                <input id="mergeName" type="text" placeholder="merged_pdf" />
+              </div>
+            </div>
+          </div>
+          <div class="m3-card action-card">
+            <div class="actions-row">
+              <button id="mergeBtn" class="m3-button filled large" type="button">Merge &amp; Download</button>
+              <div class="action-secondary">
+                <button id="mergeCancelBtn" class="m3-button text" type="button" disabled>Cancel</button>
+                <a id="mergeDownload" class="m3-button outlined disabled" download>Download again</a>
+              </div>
+            </div>
+            <div class="progress-block" id="mergeProgress">
+              <div class="linear-progress"><div class="linear-progress-fill"></div></div>
+              <p class="status-text"><span class="progress-percent">0%</span><span class="progress-label">Idle</span></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="tool workspace" id="tab-nup" role="tabpanel" aria-labelledby="tabbtn-nup" hidden>
+        <div class="workspace-main">
+          <div class="m3-card elevated file-workspace">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">02 / COMPOSER</p>
+                <h2 class="title-medium">Add your PDFs</h2>
+              </div>
+              <span class="small">Pages follow file order</span>
+            </div>
+            <div class="file-picker-row dropzone" data-dropzone>
+              <span class="dropzone-icon" aria-hidden="true">↥</span>
+              <div class="dropzone-copy">
+                <strong>Drop PDF files here</strong>
+                <span class="small">or browse your device</span>
+              </div>
+              <label class="m3-button filled" for="nupInput">Select PDF files</label>
+              <input id="nupInput" type="file" accept="application/pdf" multiple hidden />
+              <span class="small file-summary" id="nupSummary">No files selected</span>
+            </div>
+            <ul id="nupList" class="file-list"></ul>
+          </div>
+
+          <div class="m3-card outlined info-card">
+            <h3 class="title-small">Compose multiple pages per sheet</h3>
+            <p class="small">Choose a preset or set a custom grid, then adjust paper, spacing, and render quality.</p>
+          </div>
+        </div>
+
+        <aside class="workspace-sidebar">
+          <div class="sidebar-options">
+            <div class="m3-card elevated">
+              <p class="eyebrow">LAYOUT</p>
+              <h2 class="title-medium">Pages per sheet</h2>
+              <div class="segmented-group" id="presetGroup" role="radiogroup" aria-label="Pages per sheet preset">
+                <button type="button" class="segment" data-value="10">10</button>
+                <button type="button" class="segment" data-value="9">9</button>
+                <button type="button" class="segment" data-value="6">6</button>
+                <button type="button" class="segment" data-value="4">4</button>
+                <button type="button" class="segment active" data-value="custom">Custom</button>
+              </div>
+              <div class="field-row compact-fields">
+                <div class="m3-field"><label for="rows">Rows</label><input id="rows" type="number" min="1" value="5" /></div>
+                <div class="m3-field"><label for="cols">Columns</label><input id="cols" type="number" min="1" value="2" /></div>
+              </div>
+              <div class="m3-field sidebar-field">
+                <label for="perSheet">Pages / sheet</label>
+                <input id="perSheet" type="number" min="1" value="10" />
+              </div>
+              <div class="field-row compact-fields">
+                <div class="m3-field">
+                  <label for="paper">Paper size</label>
+                  <select id="paper"><option value="A4">A4</option><option value="Letter">Letter</option></select>
+                </div>
+                <div class="m3-field">
+                  <label for="orientation">Orientation</label>
+                  <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
+                </div>
+              </div>
+            </div>
+            <div class="m3-card elevated">
+              <p class="eyebrow">OUTPUT</p>
+              <h2 class="title-medium">Spacing &amp; quality</h2>
+              <div class="field-row compact-fields">
+                <div class="m3-field"><label for="outer">Outer margin (mm)</label><input id="outer" type="number" min="0" value="5" /></div>
+                <div class="m3-field"><label for="inner">Inner margin (mm)</label><input id="inner" type="number" min="0" value="0" /></div>
+              </div>
+              <div class="switch-row">
+                <label class="m3-switch">
+                  <input type="checkbox" id="border" checked />
+                  <span class="track"><span class="thumb"></span></span>
+                </label>
+                <span class="body-text">Show page border</span>
+              </div>
+              <div class="slider-field">
+                <label for="dpi">Render quality — <span id="dpiValue">250</span> DPI</label>
+                <input id="dpi" type="range" min="72" max="300" value="250" />
+              </div>
+              <div class="m3-field">
+                <label for="nupName">Output filename</label>
+                <input id="nupName" type="text" placeholder="nup_output" />
+              </div>
+            </div>
+          </div>
+          <div class="m3-card action-card">
+            <div class="actions-row">
+              <button id="nupBtn" class="m3-button filled large" type="button">Compose &amp; Download</button>
+              <div class="action-secondary">
+                <button id="nupCancelBtn" class="m3-button text" type="button" disabled>Cancel</button>
+                <a id="nupDownload" class="m3-button outlined disabled" download>Download again</a>
+              </div>
+            </div>
+            <div class="progress-block" id="nupProgress">
+              <div class="linear-progress"><div class="linear-progress-fill"></div></div>
+              <p class="status-text"><span class="progress-percent">0%</span><span class="progress-label">Idle</span></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="tool workspace" id="tab-remove" role="tabpanel" aria-labelledby="tabbtn-remove" hidden>
+        <div class="workspace-main">
+          <div class="m3-card elevated file-workspace">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">03 / REMOVER</p>
+                <h2 class="title-medium">Choose a PDF</h2>
+              </div>
+              <span class="small">Select pages to remove</span>
+            </div>
+            <div class="file-picker-row dropzone" id="removeDropzone" data-dropzone>
+              <span class="dropzone-icon" aria-hidden="true">↥</span>
+              <div class="dropzone-copy">
+                <strong>Drop a PDF here</strong>
+                <span class="small">or browse your device</span>
+              </div>
+              <label class="m3-button filled" for="removeInput">Select PDF file</label>
+              <input id="removeInput" type="file" accept="application/pdf" hidden />
+              <span class="small file-summary" id="removeSummary">No file selected</span>
+            </div>
+            <div id="pages" class="pages-grid"></div>
+          </div>
+        </div>
+
+        <aside class="workspace-sidebar">
+          <div class="sidebar-options">
+            <div class="m3-card elevated">
+              <p class="eyebrow">SELECTION</p>
+              <h2 class="title-medium">Pages to remove</h2>
+              <div class="m3-field">
+                <label for="range">Page numbers or ranges</label>
+                <input id="range" type="text" placeholder="e.g. 2-4, 7" autocomplete="off" />
+              </div>
+              <div class="range-actions">
+                <button id="applyRange" class="m3-button tonal" type="button">Select range</button>
+                <button id="clearSel" class="m3-button text" type="button">Clear</button>
+              </div>
+              <p class="field-hint">Click page previews or enter a range above.</p>
+            </div>
+          </div>
+          <div class="m3-card action-card">
+            <div class="actions-row">
+              <button id="removeBtn" class="m3-button filled large" type="button">Remove &amp; Download</button>
+              <div class="action-secondary">
+                <button id="removeCancelBtn" class="m3-button text" type="button" disabled>Cancel</button>
+                <a id="removeDownload" class="m3-button outlined disabled" download>Download again</a>
+              </div>
+            </div>
+            <div class="progress-block" id="removeProgress">
+              <div class="linear-progress"><div class="linear-progress-fill"></div></div>
+              <p class="status-text"><span class="progress-percent">0%</span><span class="progress-label">Choose a PDF to begin.</span></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="app-footer">Client-side only — nothing is uploaded · pdf.js + pdf-lib</footer>
+  </div>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+</body>
+</html>
